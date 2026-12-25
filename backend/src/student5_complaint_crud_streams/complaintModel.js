@@ -1,4 +1,4 @@
-// Owner: Student 4 | Syllabus Module: 8
+// Owner: Student 5 | Syllabus Module: 8
 // What this file does: Defines the Complaint schema/model referencing User via ObjectId
 const mongoose = require('mongoose');
 

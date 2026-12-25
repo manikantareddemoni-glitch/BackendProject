@@ -1,7 +1,7 @@
 // Owner: Student 4 | Syllabus Modules: 9, 10
 // What this file does: Implements full CRUD for student details with search and sort queries
 const User = require('../student2_auth_jwt/userModel');
-const Complaint = require('./complaintModel');
+const Complaint = require('../student5_complaint_crud_streams/complaintModel');
 
 // GET /api/students/me — Logged-in student views own details
 function getMyProfile(req, res) {

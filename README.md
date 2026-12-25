@@ -1,6 +1,6 @@
 # College Complaint Management System (CampusPulse)
 
-A full-stack project with separate **`frontend/`** (React + Vite + Tailwind CSS + Framer Motion) and **`backend/`** (Node.js + Express + MongoDB Atlas). Every backend file maps directly to the **10 Modules of Backend Development Fundamentals** and is cleanly divided into 4 folders for a 4-student team evaluation.
+A full-stack project with separate **`frontend/`** (React + Vite + Tailwind CSS + Framer Motion) and **`backend/`** (Node.js + Express + MongoDB Atlas). Every backend file maps directly to the **10 Modules of Backend Development Fundamentals** and is cleanly divided into 5 folders for a 5-student team evaluation.
 
 ---
 
@@ -37,13 +37,14 @@ webproject term 4/
 │   └── package.json
 ├── backend/                         # Node.js + Express + MongoDB
 │   ├── src/
-│   │   ├── student1_server_db/      # Student 1: server.js, app.js, db.js (Modules 1, 8)
-│   │   ├── student2_auth_jwt/       # Student 2: userModel, generateToken, authController, authRoutes (Modules 4, 10)
-│   │   ├── student3_middleware_logs/# Student 3: authMiddleware, validateMiddleware, loggerMiddleware, errorMiddleware (Modules 3, 5, 6)
-│   │   └── student4_crud_queries/   # Student 4: complaintModel, studentController/Routes, complaintController/Routes (Modules 7, 9, 10)
-│   ├── .env.example                 # Template (real .env is gitignored!)
+│   │   ├── student1_server_db/             # Student 1: server.js, app.js, db.js (Modules 1, 8)
+│   │   ├── student2_auth_jwt/              # Student 2: userModel, generateToken, authController, authRoutes (Modules 4, 10)
+│   │   ├── student3_middleware_logs/       # Student 3: authMiddleware, validateMiddleware, loggerMiddleware, errorMiddleware (Modules 3, 5, 6)
+│   │   ├── student4_student_crud/          # Student 4: studentController, studentRoutes (Modules 1, 3, 5, 9, 10)
+│   │   └── student5_complaint_crud_streams/# Student 5: complaintModel, complaintController, complaintRoutes (Modules 7, 8, 9, 10)
+│   ├── .env.example                        # Template (real .env is gitignored!)
 │   └── package.json
-├── TEAM_GUIDE.md                    # Exact viva answers for Student 1, 2, 3, and 4
+├── TEAM_GUIDE.md                           # Exact viva answers for Student 1, 2, 3, 4, and 5
 └── README.md
 ```
 

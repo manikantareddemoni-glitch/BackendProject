@@ -5,8 +5,8 @@ const express = require('express');
 const cors = require('cors');
 
 const authRoutes = require('../student2_auth_jwt/authRoutes');
-const studentRoutes = require('../student4_crud_queries/studentRoutes');
-const complaintRoutes = require('../student4_crud_queries/complaintRoutes');
+const studentRoutes = require('../student4_student_crud/studentRoutes');
+const complaintRoutes = require('../student5_complaint_crud_streams/complaintRoutes');
 const requestLogger = require('../student3_middleware_logs/loggerMiddleware');
 const { notFound, errorHandler } = require('../student3_middleware_logs/errorMiddleware');
 

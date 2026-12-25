@@ -1,6 +1,6 @@
-# Team Contribution & Viva Guide (4 Students)
+# Team Contribution & Viva Guide (5 Students)
 
-This project's explainable backend code inside `backend/src/` is divided cleanly into **4 folders** — one for each student. Every file header also shows its **Owner**, **Syllabus Module(s)**, and **purpose**.
+This project's explainable backend code inside `backend/src/` is divided cleanly into **5 folders** — one for each student. Every file header also shows its **Owner**, **Syllabus Module(s)**, and **purpose**.
 
 Unnecessary runtime/secret files (`node_modules`, `package-lock.json`, `.env`, `.gitignore`, `logs`, `scripts`, `.vscode`) are hidden in VS Code via `.vscode/settings.json` so evaluators only see your clean syllabus code.
 
@@ -58,17 +58,30 @@ Unnecessary runtime/secret files (`node_modules`, `package-lock.json`, `.env`, `
 
 ---
 
-## Student 4 — CRUD APIs, Query Operations & Streams
-**Folder:** `backend/src/student4_crud_queries/`
+## Student 4 — Student Profile & Admin Student Management (CRUD & Queries)
+**Folder:** `backend/src/student4_student_crud/`
+**Syllabus Modules:** Module 1 (Modular Routing), Module 3 (Validation), Module 5 (RBAC), Module 9 (CRUD, Search, Sort), Module 10 (Integration)
+
+**Files to open and explain:**
+1. `studentController.js` — Full CRUD for student records: student self-view/update (`/me`), admin list/search/sort (`?search=...&sort=...` using case-insensitive `$regex`), single student lookup, update, and delete (cascading delete of their complaints).
+2. `studentRoutes.js` — Protected `/api/students` routes with `protect`, `authorize('student' | 'admin')`, and `validateObjectId`.
+
+**Answer to "What is your contribution?":**
+> "I built the Student Management module (`studentController.js` and `studentRoutes.js`). I implemented student self-service profile APIs (`/api/students/me`) and admin CRUD endpoints with role-based access control, ObjectId validation, case-insensitive search across name/roll/email using `$regex`, sorting, and cascading complaint cleanup on student deletion."
+
+---
+
+## Student 5 — Complaint Schema, CRUD Queries & CSV Stream Export
+**Folder:** `backend/src/student5_complaint_crud_streams/`
 **Syllabus Modules:** Module 7 (Streams), Module 8 (Schema Reference), Module 9 (CRUD, Filter, Search, Sort), Module 10 (Integration)
 
 **Files to open and explain:**
 1. `complaintModel.js` — Defines the `Complaint` schema linked to `User` using `mongoose.Schema.Types.ObjectId` and `ref: 'User'`.
-2. `studentController.js` & `studentRoutes.js` — Full CRUD for student (customer) records: student self-view/update (`/me`), admin list/search/sort (`?search=...&sort=...`), update, and delete (also deletes their complaints).
-3. `complaintController.js` & `complaintRoutes.js` — Full CRUD for complaints:
-   - Create, Read (own or all with `.populate('student', 'name roll email')`), Update (ownership & status checks), Delete.
+2. `complaintController.js` — Full CRUD for complaints:
+   - Create, Read (own or all with `.populate('student', 'name roll email')`), Update (ownership & `Pending` status checks), Status updates (`PATCH`), and Delete.
    - **Module 9 Queries:** Filtering (`?department=WiFi&status=Pending`), case-insensitive search (`$regex` with `$options: 'i'`), sorting (`?sort=newest|oldest`).
    - **Module 7 Stream:** `exportComplaintsCSV` (`GET /api/complaints/export`) creates a `Readable` stream and pipes CSV data directly to `res`.
+3. `complaintRoutes.js` — Protected `/api/complaints` routes ordered so static paths (`/my`, `/export`) precede dynamic `/:id` routes.
 
 **Answer to "What is your contribution?":**
-> "I developed the MongoDB CRUD APIs for both students and complaints. I linked complaints to users with ObjectId references, implemented ownership checks, added query-based filtering, case-insensitive searching, and sorting, and built a stream-based CSV export endpoint for admins."
+> "I developed the Complaint Management module (`complaintModel.js`, `complaintController.js`, `complaintRoutes.js`). I designed the Complaint schema referencing `User` with `ObjectId`, implemented ownership-protected CRUD operations, added query-based filtering, case-insensitive `$regex` searching, and sorting, and built a Node.js `Readable` stream-based CSV export endpoint for admins."
